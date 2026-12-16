@@ -1,2 +1,14 @@
-#coding:l1
-import lzma;exec(lzma.decompress('\0\0\0º\0\0\0\0\0\0\x004œ%Å¯^´ÍƒöºDw¦áĞ-œ8>cj4,Ü¼öÆ±_—œ‡’¡¬ôxg?.—áôÔÇ)¦.Nàé¾PS»~ÉÌU±¯„¾GÕ½§&¯ss¬Ğ"ÿ3¼¦ª5Öâxû\np˜í@ßw³×ÆÆ9±j¤iz./§dliT6UkfX6Y)™Ìô®\\7Çm+ªÍ¿ÔªşÊ[@ØûK\x008á~*­‘š“w!ÒDUQüè½ÁøO H5n\rìSû“è\\E?gdfúG^!€|ıËQPçl*ÊÇ¥G0ClÓ8\\Cm¨µ\\>ğxš}ìôfÚp*#ùä„—à‘Sy1?óÓ»+JCÍJšnXûOÉm*dÎ¢Ùß/Òwˆ>~³2ú÷•qµ%HB¿¨9–ºëëÆÕ»,Jä¾*¸“°Oı”kºüS	Ç–'.encode('l1')))
+import os
+p='/input/'
+f=os.listdir('/input')[0]
+L=open(p+f).read().splitlines()
+i=1
+o=[]
+for _ in range(int(L[0])):
+ R,C=map(int,L[i].split());i+=1;g=''.join(L[i:i+R]);i+=R
+ s=g.find('S');e=g.find('E');D={s:0};q=[s]
+ for x in q:
+  for y in x-1,x+1,x-C,x+C:
+   if 0<=y<len(g)and'#'!=g[y]and y not in D and abs(y%C-x%C)+abs(y//C-x//C)<2:D[y]=D[x]+1;q+=[y]
+ o.append(str(D.get(e,-1)))
+open('/output/'+f[:-3]+'.out','w').write('\n'.join(o)+'\n')
