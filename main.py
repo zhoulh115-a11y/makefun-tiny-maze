@@ -12,3 +12,4 @@ for _ in range(int(L[0])):
    if 0<=y<len(g)and'#'!=g[y]and y not in D and abs(y%C-x%C)+abs(y//C-x//C)<2:D[y]=D[x]+1;q+=[y]
  o.append(str(D.get(e,-1)))
 open('/output/'+f[:-3]+'.out','w').write('\n'.join(o)+'\n')
+
